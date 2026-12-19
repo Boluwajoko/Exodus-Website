@@ -209,6 +209,37 @@ button:active,
   -webkit-text-fill-color: #FAD209 !important;
 }
 
+
+/* Modern motion system — restrained, accessible and brand-led */
+.announcement{overflow:hidden;white-space:nowrap;padding:12px 0;position:relative}
+.announcement-track{display:flex;align-items:center;width:max-content;will-change:transform;animation:mottoMarquee 30s linear infinite}
+.announcement-track span{display:inline-flex;align-items:center;flex:none;padding:0 42px;font-size:10px;letter-spacing:.2em;font-weight:900}
+.announcement-track span:after{content:"";display:inline-block;width:7px;height:7px;margin-left:42px;background:#000;border-radius:50%}
+.announcement:hover .announcement-track{animation-play-state:paused}
+@keyframes mottoMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.08s}.reveal-delay-2{transition-delay:.16s}.reveal-delay-3{transition-delay:.24s}
+.hero-copy .eyebrow,.hero-copy h1,.hero-copy>p,.hero-copy .actions{animation:heroRise .75s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy h1{animation-delay:.08s}.hero-copy>p{animation-delay:.16s}.hero-copy .actions{animation-delay:.24s}
+@keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.resource,.partner-card,.pillar-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.resource:hover,.partner-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,0,0,.09)}
+.pillar-card:hover{transform:translateY(-3px)}
+.button{transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+.button:hover{box-shadow:0 8px 22px rgba(0,0,0,.13)}
+@media(max-width:760px){
+ .announcement{padding:11px 0}
+ .announcement-track{animation-duration:24s}
+ .announcement-track span{font-size:9px;letter-spacing:.16em;padding:0 26px}
+ .announcement-track span:after{margin-left:26px}
+ .reveal{transform:translateY(14px);transition-duration:.5s}
+}
+@media(prefers-reduced-motion:reduce){
+ .announcement-track,.hero-copy .eyebrow,.hero-copy h1,.hero-copy>p,.hero-copy .actions{animation:none!important}
+ .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -219,7 +250,12 @@ button:active,
   <nav class="main-nav" id="mainNav" aria-label="Main navigation"></nav>
  </div>
 </header>
-<div class="announcement">INSPIRING GENERATIONS TO DEVELOP A CLOSER WALK WITH GOD</div>
+<div class="announcement" aria-label="Inspiring generations to develop a closer walk with God">
+  <div class="announcement-track">
+    <span>INSPIRING GENERATIONS TO DEVELOP A CLOSER WALK WITH GOD</span>
+    <span aria-hidden="true">INSPIRING GENERATIONS TO DEVELOP A CLOSER WALK WITH GOD</span>
+  </div>
+</div>
 <main>
 <section class="page active" id="Home">
  <div class="hero"><div class="hero-layout">
@@ -254,9 +290,28 @@ button:active,
  const footer=document.getElementById('footerNav');
  nav.innerHTML=pages.map(p=>`<a href="#${p.toLowerCase().replaceAll(' ','-')}" data-page="${p}">${p}</a>`).join('')+`<a class="nav-join" href="https://chat.whatsapp.com/CX3ZEXX2Qdf0C0s4QaOFjE" target="_blank" rel="noopener noreferrer">JOIN THE COMMUNITY <svg class="arrow-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" /></svg></a>`;
  footer.innerHTML=pages.map(p=>`<a href="#${p.toLowerCase().replaceAll(' ','-')}" data-page="${p}">${p}</a>`).join('');
+ function initReveal(scope=document){
+   const selectors='.section-head,.foundation,.pillar-card,.split-copy,.split-image,.resource,.event-row,.community-panel,.partner-card,.contact-layout,.statement';
+   scope.querySelectorAll(selectors).forEach((el,i)=>{
+     if(el.classList.contains('reveal'))return;
+     el.classList.add('reveal');
+     if(i%4===1)el.classList.add('reveal-delay-1');
+     else if(i%4===2)el.classList.add('reveal-delay-2');
+     else if(i%4===3)el.classList.add('reveal-delay-3');
+   });
+   const items=scope.querySelectorAll('.reveal:not(.is-visible)');
+   if(!('IntersectionObserver' in window)){items.forEach(el=>el.classList.add('is-visible'));return;}
+   const observer=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{
+       if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+     });
+   },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+   items.forEach(el=>observer.observe(el));
+ }
  function showPage(name,updateHash=true){
    const page=document.getElementById(name); if(!page)return;
    document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el===page));
+   requestAnimationFrame(()=>initReveal(page));
    document.querySelectorAll('[data-page]').forEach(el=>{
      const active=el.dataset.page===name;
      if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
@@ -277,6 +332,8 @@ button:active,
  function renderResources(filter='All'){document.getElementById('resourceGrid').innerHTML=resources.filter(r=>filter==='All'||r[0]===filter).map(r=>`<article class="resource"><span class="resource-type">${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p><span class="resource-status">Catalogue content coming soon</span></article>`).join('');}
  filters.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{filters.querySelectorAll('button').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});renderResources(btn.dataset.filter);}));
  renderResources();
+ initReveal(document.getElementById('Home'));
+
  const menu=document.getElementById('menuToggle');
  menu.addEventListener('click',()=>{const header=document.getElementById('siteHeader');const open=header.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.querySelector('span').textContent=open?'−':'+';});
  document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('visitorName').value.trim();const email=document.getElementById('visitorEmail').value.trim();const message=document.getElementById('visitorMessage').value.trim();const subject=encodeURIComponent('Website enquiry from '+name);const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);document.getElementById('formMessage').textContent='Opening your email application…';window.location.href='mailto:theexodusglobal@gmail.com?subject='+subject+'&body='+body;});
