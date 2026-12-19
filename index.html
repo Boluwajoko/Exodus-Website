@@ -184,6 +184,31 @@ button:active,
   content:none;
 }
 
+
+/* Mobile menu toggle: keep its label readable on the dark header */
+.menu-toggle,
+.menu-toggle:link,
+.menu-toggle:visited,
+.menu-toggle:hover,
+.menu-toggle:focus,
+.menu-toggle:focus-visible,
+.menu-toggle:active {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid #777777;
+  opacity: 1;
+}
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  border-color: #FAD209;
+  background: #171717 !important;
+}
+.menu-toggle span {
+  color: #FAD209 !important;
+  -webkit-text-fill-color: #FAD209 !important;
+}
+
 </style>
 </head>
 <body>
