@@ -1135,15 +1135,15 @@ button,.button{touch-action:manipulation}
 html,body{max-width:100%;overflow-x:hidden}
 *,*::before,*::after{box-sizing:border-box}
 img,video,iframe,svg{max-width:100%}
-.site-header{position:sticky;top:0;z-index:1000;isolation:isolate}
+.site-header{position:sticky;top:0;z-index:10000;isolation:isolate;overflow:visible}
 .header-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
-.menu-toggle{position:relative;z-index:1003;display:none;min-width:78px;min-height:44px;align-items:center;justify-content:center;gap:10px;cursor:pointer;touch-action:manipulation;pointer-events:auto;-webkit-tap-highlight-color:transparent}
-.main-nav{z-index:1002;pointer-events:auto}
+.menu-toggle{position:relative;z-index:1005;display:none;min-width:78px;min-height:44px;align-items:center;justify-content:center;gap:10px;cursor:pointer;touch-action:manipulation;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.main-nav{z-index:10004;pointer-events:auto}
 .main-nav a{touch-action:manipulation;pointer-events:auto}
 @media(max-width:760px){
  .header-inner{height:70px}
- .menu-toggle{display:inline-flex;flex:0 0 auto}
- .main-nav{display:none;position:absolute;z-index:1002;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;padding:14px 22px 22px;background:#080808;box-shadow:0 18px 28px rgba(0,0,0,.28);flex-direction:column;align-items:stretch;gap:2px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+ .menu-toggle{display:inline-flex;flex:0 0 auto;position:relative;z-index:10005;pointer-events:auto;min-height:48px;min-width:84px}
+ .main-nav{display:none;position:absolute;z-index:10004;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;padding:14px 22px 22px;background:#080808;box-shadow:0 18px 28px rgba(0,0,0,.28);flex-direction:column;align-items:stretch;gap:2px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
  .site-header.open .main-nav{display:flex;visibility:visible;opacity:1;transform:translateY(0)}
  .main-nav>a{display:flex;width:100%;min-height:48px;padding:10px 8px;align-items:center;font-size:13px;white-space:normal}
  .main-nav .nav-join{justify-content:space-between;margin:8px 0 0;padding:12px 14px}
@@ -1181,6 +1181,21 @@ img,video,iframe,svg{max-width:100%}
  #About .pillar-detail p{font-size:13px;line-height:1.7}
 }
 @media(hover:none){.media-card:hover,.event-flyer-card:hover,.pillar-card:hover,.partner-card:hover,.resource:hover{transform:none;box-shadow:none}}
+
+/* Authoritative About-page five-pillar accordion: concise, reliable and accessible. */
+#About .about-pillars-head{display:block;max-width:860px;margin:0 0 28px}
+#About .about-pillars-head .intro{max-width:760px;margin:16px 0 0;color:#777;font-size:14px;line-height:1.8}
+#About .about-expression .pillar-list{display:block;width:100%;max-width:100%;margin:0;border-top:1px solid rgba(20,20,20,.16)}
+#About .about-expression .pillar-row{display:block;border:0;border-bottom:1px solid rgba(20,20,20,.16)}
+#About .about-expression .pillar-toggle{display:flex;min-height:68px;align-items:center;justify-content:space-between;gap:18px;width:100%;padding:18px 4px;border:0;background:transparent;text-align:left;cursor:pointer}
+#About .about-expression .pillar-toggle strong{font-size:clamp(20px,2.5vw,28px);font-weight:600;color:#171717}
+#About .about-expression .pillar-toggle .plus{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(177,138,34,.55);border-radius:50%;color:#a98220;font-size:23px;line-height:1;transform:none}
+#About .about-expression .pillar-detail{display:none;grid-template-rows:none;transition:none}
+#About .about-expression .pillar-row.open .pillar-detail{display:block}
+#About .about-expression .pillar-detail>div{overflow:visible}
+#About .about-expression .pillar-detail p{max-width:760px;margin:0;padding:0 48px 20px 4px;color:#686868;font-size:14px;line-height:1.75;opacity:1;transition:none}
+#About .about-expression .pillar-row.open .pillar-toggle .plus{background:#b18a22;color:#fff}
+@media(max-width:760px){#About .about-pillars-head{margin-bottom:20px}#About .about-expression .pillar-toggle{min-height:62px;padding:15px 2px}#About .about-expression .pillar-detail p{padding:0 12px 18px 2px;font-size:13px;line-height:1.7}}
 </style>
 </head>
 <body><div aria-hidden="true" id="scrollProgress"></div>
@@ -1479,7 +1494,18 @@ img,video,iframe,svg{max-width:100%}
  document.querySelectorAll('[data-page]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();showPage(link.dataset.page);}));
  document.getElementById('homePillars').innerHTML=pillars.map((p,i)=>`<article class="pillar-card"><span class="pillar-index">0${i+1} / 05</span><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join('');
  // The five pillar rows are present in the HTML so they remain visible even before JavaScript runs.
- document.querySelectorAll('.pillar-toggle').forEach(btn=>btn.addEventListener('click',()=>{const row=btn.closest('.pillar-row');const open=row.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.querySelector('.plus').textContent=open?'−':'+';}));
+ document.querySelectorAll('#About .pillar-toggle').forEach(btn=>btn.addEventListener('click',()=>{
+   const row=btn.closest('.pillar-row');
+   const shouldOpen=!row.classList.contains('open');
+   document.querySelectorAll('#About .pillar-row.open').forEach(other=>{
+     other.classList.remove('open');
+     const otherButton=other.querySelector('.pillar-toggle');
+     if(otherButton){otherButton.setAttribute('aria-expanded','false');const mark=otherButton.querySelector('.plus');if(mark)mark.textContent='+';}
+   });
+   row.classList.toggle('open',shouldOpen);
+   btn.setAttribute('aria-expanded',String(shouldOpen));
+   const mark=btn.querySelector('.plus');if(mark)mark.textContent=shouldOpen?'−':'+';
+ }));
  const resources=[['Video','Video teachings and message series','Explore biblical teaching through video messages.'],['Audio','Audio teaching catalogue','Listen and grow through our audio teachings.'],['Discipleship','Discipleship resources','Resources for intentional spiritual formation.'],['Written','Written resources and study materials','Study materials and written resources as they become available.']];
  const filters=document.getElementById('filters');
  filters.innerHTML=['All','Video','Audio','Discipleship','Written'].map((f,i)=>`<button type="button" data-filter="${f}" class="${i===0?'active':''}" aria-pressed="${i===0?'true':'false'}">${f}</button>`).join('');
@@ -1491,21 +1517,37 @@ img,video,iframe,svg{max-width:100%}
  const menu=document.getElementById('menuToggle');
  const siteHeader=document.getElementById('siteHeader');
  const mainNav=document.getElementById('mainNav');
+ const mobileQuery=window.matchMedia('(max-width: 760px)');
  function setMobileMenu(open){
-   if(!menu||!siteHeader)return;
-   siteHeader.classList.toggle('open',!!open);
-   menu.setAttribute('aria-expanded',String(!!open));
-   menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
-   const mark=menu.querySelector('span');
-   if(mark)mark.textContent=open?'−':'+';
-   if(mainNav)mainNav.setAttribute('aria-hidden',String(!open&&window.matchMedia('(max-width: 760px)').matches));
+   if(!menu||!siteHeader||!mainNav)return;
+   const isOpen=Boolean(open)&&mobileQuery.matches;
+   siteHeader.classList.toggle('open',isOpen);
+   menu.setAttribute('aria-expanded',String(isOpen));
+   menu.setAttribute('aria-label',isOpen?'Close navigation menu':'Open navigation menu');
+   menu.innerHTML=isOpen?'CLOSE <span aria-hidden="true">−</span>':'MENU <span aria-hidden="true">+</span>';
+   mainNav.setAttribute('aria-hidden',String(mobileQuery.matches&&!isOpen));
+   mainNav.inert=mobileQuery.matches&&!isOpen;
  }
- if(menu){
-   menu.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setMobileMenu(!siteHeader.classList.contains('open'));});
-   if(mainNav)mainNav.addEventListener('click',e=>{if(e.target.closest('a'))setMobileMenu(false);});
-   document.addEventListener('click',e=>{if(window.matchMedia('(max-width: 760px)').matches&&siteHeader.classList.contains('open')&&!siteHeader.contains(e.target))setMobileMenu(false);});
-   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&siteHeader.classList.contains('open')){setMobileMenu(false);menu.focus();}});
-   window.addEventListener('resize',()=>{if(!window.matchMedia('(max-width: 760px)').matches)setMobileMenu(false);});
+ if(menu&&siteHeader&&mainNav){
+   // One delegated click handler keeps the control reliable on touch and pointer devices.
+   menu.addEventListener('click',function(event){
+     event.preventDefault();
+     event.stopPropagation();
+     setMobileMenu(!siteHeader.classList.contains('open'));
+   },{passive:false});
+   mainNav.addEventListener('click',function(event){
+     const link=event.target.closest('a');
+     if(link&&mobileQuery.matches)setMobileMenu(false);
+   });
+   document.addEventListener('click',function(event){
+     if(mobileQuery.matches&&siteHeader.classList.contains('open')&&!siteHeader.contains(event.target))setMobileMenu(false);
+   });
+   document.addEventListener('keydown',function(event){
+     if(event.key==='Escape'&&siteHeader.classList.contains('open')){setMobileMenu(false);menu.focus();}
+   });
+   const handleViewportChange=()=>setMobileMenu(false);
+   if(mobileQuery.addEventListener)mobileQuery.addEventListener('change',handleViewportChange);else mobileQuery.addListener(handleViewportChange);
+   setMobileMenu(false);
  }
  document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('visitorName').value.trim();const email=document.getElementById('visitorEmail').value.trim();const message=document.getElementById('visitorMessage').value.trim();const subject=encodeURIComponent('Website enquiry from '+name);const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);document.getElementById('formMessage').textContent='Opening your email application…';window.location.href='mailto:theexodusglobal@gmail.com?subject='+subject+'&body='+body;});
  const initial=location.hash.slice(1).replace(/-/g,' ').toLowerCase();
