@@ -1492,26 +1492,42 @@ img,video,iframe,svg{max-width:100%}
  }
  window.showPage=showPage;
  document.querySelectorAll('[data-page]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();showPage(link.dataset.page);}));
- document.getElementById('homePillars').innerHTML=pillars.map((p,i)=>`<article class="pillar-card"><span class="pillar-index">0${i+1} / 05</span><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join('');
- // The five pillar rows are present in the HTML so they remain visible even before JavaScript runs.
- document.querySelectorAll('#About .pillar-toggle').forEach(btn=>btn.addEventListener('click',()=>{
-   const row=btn.closest('.pillar-row');
-   const shouldOpen=!row.classList.contains('open');
-   document.querySelectorAll('#About .pillar-row.open').forEach(other=>{
-     other.classList.remove('open');
-     const otherButton=other.querySelector('.pillar-toggle');
-     if(otherButton){otherButton.setAttribute('aria-expanded','false');const mark=otherButton.querySelector('.plus');if(mark)mark.textContent='+';}
+ const homePillars=document.getElementById('homePillars');
+ if(homePillars){
+   homePillars.innerHTML=pillars.map((p,i)=>`<article class="pillar-card"><span class="pillar-index">0${i+1} / 05</span><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join('');
+ }
+ // Robust delegated accordion handling: works for mouse, touch and keyboard.
+ const aboutPillars=document.getElementById('About');
+ if(aboutPillars){
+   aboutPillars.addEventListener('click',function(event){
+     const btn=event.target.closest('.pillar-toggle');
+     if(!btn || !aboutPillars.contains(btn)) return;
+     event.preventDefault();
+     const row=btn.closest('.pillar-row');
+     const opening=!row.classList.contains('open');
+     aboutPillars.querySelectorAll('.pillar-row').forEach(item=>{
+       const control=item.querySelector('.pillar-toggle');
+       const detail=item.querySelector('.pillar-detail');
+       const active=item===row && opening;
+       item.classList.toggle('open',active);
+       if(control){control.setAttribute('aria-expanded',String(active));const mark=control.querySelector('.plus');if(mark)mark.textContent=active?'−':'+';}
+       if(detail){detail.hidden=!active;}
+     });
    });
-   row.classList.toggle('open',shouldOpen);
-   btn.setAttribute('aria-expanded',String(shouldOpen));
-   const mark=btn.querySelector('.plus');if(mark)mark.textContent=shouldOpen?'−':'+';
- }));
+   aboutPillars.querySelectorAll('.pillar-row').forEach(row=>{const detail=row.querySelector('.pillar-detail');if(detail)detail.hidden=true;});
+ }
  const resources=[['Video','Video teachings and message series','Explore biblical teaching through video messages.'],['Audio','Audio teaching catalogue','Listen and grow through our audio teachings.'],['Discipleship','Discipleship resources','Resources for intentional spiritual formation.'],['Written','Written resources and study materials','Study materials and written resources as they become available.']];
  const filters=document.getElementById('filters');
- filters.innerHTML=['All','Video','Audio','Discipleship','Written'].map((f,i)=>`<button type="button" data-filter="${f}" class="${i===0?'active':''}" aria-pressed="${i===0?'true':'false'}">${f}</button>`).join('');
- function renderResources(filter='All'){document.getElementById('resourceGrid').innerHTML=resources.filter(r=>filter==='All'||r[0]===filter).map(r=>`<article class="resource"><span class="resource-type">${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p><span class="resource-status">Catalogue content coming soon</span></article>`).join('');}
- filters.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{filters.querySelectorAll('button').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});renderResources(btn.dataset.filter);}));
- renderResources();
+ const resourceGrid=document.getElementById('resourceGrid');
+ function renderResources(filter='All'){
+   if(!resourceGrid)return;
+   resourceGrid.innerHTML=resources.filter(r=>filter==='All'||r[0]===filter).map(r=>`<article class="resource"><span class="resource-type">${r[0]}</span><h3>${r[1]}</h3><p>${r[2]}</p><span class="resource-status">Catalogue content coming soon</span></article>`).join('');
+ }
+ if(filters && resourceGrid){
+   filters.innerHTML=['All','Video','Audio','Discipleship','Written'].map((f,i)=>`<button type="button" data-filter="${f}" class="${i===0?'active':''}" aria-pressed="${i===0?'true':'false'}">${f}</button>`).join('');
+   filters.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{filters.querySelectorAll('button').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});renderResources(btn.dataset.filter);}));
+   renderResources();
+ }
  initReveal(document.getElementById('Home'));
 
  const menu=document.getElementById('menuToggle');
@@ -1526,22 +1542,19 @@ img,video,iframe,svg{max-width:100%}
    menu.setAttribute('aria-label',isOpen?'Close navigation menu':'Open navigation menu');
    menu.innerHTML=isOpen?'CLOSE <span aria-hidden="true">−</span>':'MENU <span aria-hidden="true">+</span>';
    mainNav.setAttribute('aria-hidden',String(mobileQuery.matches&&!isOpen));
-   mainNav.inert=mobileQuery.matches&&!isOpen;
+   if('inert' in mainNav) mainNav.inert=mobileQuery.matches&&!isOpen;
  }
  if(menu&&siteHeader&&mainNav){
-   // One delegated click handler keeps the control reliable on touch and pointer devices.
-   menu.addEventListener('click',function(event){
-     event.preventDefault();
-     event.stopPropagation();
-     setMobileMenu(!siteHeader.classList.contains('open'));
-   },{passive:false});
-   mainNav.addEventListener('click',function(event){
-     const link=event.target.closest('a');
-     if(link&&mobileQuery.matches)setMobileMenu(false);
-   });
+   // Capture-phase delegation avoids child overlays or nested elements swallowing taps.
    document.addEventListener('click',function(event){
-     if(mobileQuery.matches&&siteHeader.classList.contains('open')&&!siteHeader.contains(event.target))setMobileMenu(false);
-   });
+     const target=event.target instanceof Element?event.target:null;
+     if(!target)return;
+     const toggle=target.closest('#menuToggle');
+     if(toggle){event.preventDefault();event.stopPropagation();setMobileMenu(!siteHeader.classList.contains('open'));return;}
+     const navLink=target.closest('#mainNav a[data-page]');
+     if(navLink&&mobileQuery.matches){setMobileMenu(false);return;}
+     if(mobileQuery.matches&&siteHeader.classList.contains('open')&&!siteHeader.contains(target))setMobileMenu(false);
+   },true);
    document.addEventListener('keydown',function(event){
      if(event.key==='Escape'&&siteHeader.classList.contains('open')){setMobileMenu(false);menu.focus();}
    });
@@ -1618,3 +1631,18 @@ img,video,iframe,svg{max-width:100%}
 })();
 </script>
 </body></html>
+<style id="interaction-reliability-fix">
+#About .pillar-detail[hidden]{display:none!important}
+#About .pillar-detail:not([hidden]){display:block!important}
+#About .pillar-toggle{position:relative;z-index:2;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#About .pillar-toggle .plus{pointer-events:none}
+@media(max-width:760px){
+ #siteHeader{position:sticky;top:0;z-index:99999;overflow:visible}
+ #siteHeader .header-inner{position:relative;z-index:99999;overflow:visible}
+ #menuToggle{position:relative;z-index:100001;display:inline-flex;align-items:center;justify-content:center;min-width:88px;min-height:48px;padding:10px 12px;touch-action:manipulation;pointer-events:auto;cursor:pointer}
+ #mainNav{z-index:100000;pointer-events:auto}
+ #mainNav[aria-hidden="true"]{pointer-events:none}
+ #siteHeader.open #mainNav{pointer-events:auto}
+ #mainNav a{position:relative;z-index:1;min-height:48px;touch-action:manipulation}
+}
+</style>
