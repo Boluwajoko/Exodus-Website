@@ -881,6 +881,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #FAD209;outline-offset:4p
 #About .pillar-row.open .pillar-toggle .plus{background:#b18a22;color:#fff;}
 @media(max-width:760px){#About .about-pillars-head{margin-bottom:22px;}#About .pillar-toggle{min-height:68px;padding:17px 2px;}#About .pillar-detail p{padding-right:12px;}}
 
+
+/* Consistent interface icon system: crisp inline SVGs, never emoji arrows. */
+.ui-icon { display:inline-block; width:1.05em; height:1.05em; flex:0 0 auto; vertical-align:-0.16em; }
+.arrow-icon { transition: transform .22s ease; }
+a:hover .arrow-icon, button:hover .arrow-icon { transform: translate(2px,-2px); }
+.telegram-icon { width:1.2rem; height:1.2rem; display:block; }
+@media (prefers-reduced-motion: reduce) { .arrow-icon { transition:none; } }
+
 </style>
 <style>
 /* Final layout and video-preview interaction corrections */
@@ -1121,6 +1129,59 @@ button,.button{touch-action:manipulation}
 #About .pillar-row.open .pillar-toggle .plus{background:#b18a22;color:#fff;}
 @media(max-width:760px){#About .about-pillars-head{margin-bottom:22px;}#About .pillar-toggle{min-height:68px;padding:17px 2px;}#About .pillar-detail p{padding-right:12px;}}
 </style>
+<style>
+
+/* Responsive QA pass: reliable touch navigation, layout containment and readable mobile layouts. */
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,svg{max-width:100%}
+.site-header{position:sticky;top:0;z-index:1000;isolation:isolate}
+.header-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
+.menu-toggle{position:relative;z-index:1003;display:none;min-width:78px;min-height:44px;align-items:center;justify-content:center;gap:10px;cursor:pointer;touch-action:manipulation;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.main-nav{z-index:1002;pointer-events:auto}
+.main-nav a{touch-action:manipulation;pointer-events:auto}
+@media(max-width:760px){
+ .header-inner{height:70px}
+ .menu-toggle{display:inline-flex;flex:0 0 auto}
+ .main-nav{display:none;position:absolute;z-index:1002;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;padding:14px 22px 22px;background:#080808;box-shadow:0 18px 28px rgba(0,0,0,.28);flex-direction:column;align-items:stretch;gap:2px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+ .site-header.open .main-nav{display:flex;visibility:visible;opacity:1;transform:translateY(0)}
+ .main-nav>a{display:flex;width:100%;min-height:48px;padding:10px 8px;align-items:center;font-size:13px;white-space:normal}
+ .main-nav .nav-join{justify-content:space-between;margin:8px 0 0;padding:12px 14px}
+ .announcement{max-width:100%}
+ .container{width:calc(100% - 36px);max-width:100%}
+ .page-hero h1,.hero h1{overflow-wrap:anywhere}
+ .section-head,.events-gallery-heading{gap:18px}
+ .foundation,.two-col,.contact-layout,.home-ministry-intro,.community-feature{grid-template-columns:minmax(0,1fr)}
+ .pillar-grid,.social-grid,.partner-grid,.resource-grid,.events-flyer-grid,.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .media-card,.event-flyer-card,.partner-card,.resource{min-width:0}
+ .media-card img,.event-flyer-card img{max-width:100%;height:auto}
+ .community-feature{padding:22px}
+ .community-video{width:100%;height:auto}
+ .footer-main{display:block}
+ .footer-nav{gap:12px 16px}
+}
+@media(max-width:520px){
+ .container{width:calc(100% - 32px)}
+ .brand{width:min(145px,48vw)}
+ .hero-copy{padding:44px 18px 40px}
+ .hero-visual{min-height:250px}
+ .hero h1{font-size:clamp(38px,11vw,54px);line-height:.98}
+ .section{padding:52px 0}
+ .page-hero{padding:48px 0 38px}
+ .pillar-grid,.social-grid,.partner-grid,.resource-grid,.events-flyer-grid,.media-grid{grid-template-columns:1fr}
+ .pillar-card{min-height:0;padding:18px 0;margin:0!important;border-right:0!important;border-bottom:1px solid #333}
+ .pillar-card:last-child{border-bottom:0}
+ .event-flyer-card{grid-template-columns:minmax(105px,38%) minmax(0,1fr)}
+ .event-flyer-card>img{min-height:145px}
+ .split-copy{padding:38px 20px}
+ .split-copy h2{font-size:clamp(36px,10vw,48px)}
+ .button,.page .button{max-width:100%;white-space:normal}
+ .footer-bottom{overflow-wrap:anywhere}
+ #About .pillar-toggle{min-height:64px}
+ #About .pillar-detail p{font-size:13px;line-height:1.7}
+}
+@media(hover:none){.media-card:hover,.event-flyer-card:hover,.pillar-card:hover,.partner-card:hover,.resource:hover{transform:none;box-shadow:none}}
+</style>
 </head>
 <body><div aria-hidden="true" id="scrollProgress"></div>
 <header class="site-header" id="siteHeader">
@@ -1203,11 +1264,11 @@ button,.button{touch-action:manipulation}
         <p class="intro">Our ministry is expressed through five interconnected pillars, each contributing to spiritual formation and maturity in Christ.</p>
       </div>
       <div class="pillar-list" id="pillarList" aria-label="The five pillars of Exodus Global">
-        <article class="pillar-row"><button class="pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-teaching"><strong>Teaching</strong><span class="plus" aria-hidden="true">+</span></button><div class="pillar-detail" id="pillar-teaching"><div><p>Communicating the truth of God’s Word with clarity, depth and biblical accuracy.</p></div></div></article>
-        <article class="pillar-row"><button class="pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-discipleship"><strong>Discipleship</strong><span class="plus" aria-hidden="true">+</span></button><div class="pillar-detail" id="pillar-discipleship"><div><p>Helping believers grow in their knowledge of God and mature in their expression of the Christian life.</p></div></div></article>
-        <article class="pillar-row"><button class="pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-evangelism"><strong>Evangelism</strong><span class="plus" aria-hidden="true">+</span></button><div class="pillar-detail" id="pillar-evangelism"><div><p>Making the message of the gospel known and reaching people with the truth of Jesus Christ.</p></div></div></article>
-        <article class="pillar-row"><button class="pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-partnership"><strong>Partnership</strong><span class="plus" aria-hidden="true">+</span></button><div class="pillar-detail" id="pillar-partnership"><div><p>Building meaningful relationships with those who share a commitment to advancing the gospel.</p></div></div></article>
-        <article class="pillar-row"><button class="pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-edification"><strong>Edification</strong><span class="plus" aria-hidden="true">+</span></button><div class="pillar-detail" id="pillar-edification"><div><p>Equipping and strengthening believers to become established and mature in Christ.</p></div></div></article>
+        <article class="pillar-row"><button class="pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-teaching"><strong>Teaching</strong><span class="plus" aria-hidden="true">+</span></button><div class="pillar-detail" id="pillar-teaching"><div><p>We teach God’s Word to help people know Him more deeply and live by its truth.</p></div></div></article>
+        <article class="pillar-row"><button class="pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-discipleship"><strong>Discipleship</strong><span class="plus" aria-hidden="true">+</span></button><div class="pillar-detail" id="pillar-discipleship"><div><p>We walk alongside believers as they grow in faith, character and a closer relationship with God.</p></div></div></article>
+        <article class="pillar-row"><button class="pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-evangelism"><strong>Evangelism</strong><span class="plus" aria-hidden="true">+</span></button><div class="pillar-detail" id="pillar-evangelism"><div><p>We share the gospel and invite people to salvation and the knowledge of God’s truth.</p></div></div></article>
+        <article class="pillar-row"><button class="pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-partnership"><strong>Partnership</strong><span class="plus" aria-hidden="true">+</span></button><div class="pillar-detail" id="pillar-partnership"><div><p>We unite with others in prayer, service and giving to advance the ministry’s teaching and discipleship mandate.</p></div></div></article>
+        <article class="pillar-row"><button class="pillar-toggle" type="button" aria-expanded="false" aria-controls="pillar-edification"><strong>Edification</strong><span class="plus" aria-hidden="true">+</span></button><div class="pillar-detail" id="pillar-edification"><div><p>We strengthen believers through sound teaching and fellowship, helping them mature and build up the body of Christ.</p></div></div></article>
       </div>
     </div>
   </div>
@@ -1217,19 +1278,19 @@ button,.button{touch-action:manipulation}
 <div class="teaching-library">
 <div class="teaching-library-head"><div><div class="eyebrow">Watch and listen</div><h2 class="big-heading">Explore the teaching library.</h2></div><p class="muted-note">Video and audio resources from Exodus Global, all in one place.</p></div>
 <div class="teaching-category"><div class="teaching-category-title"><span class="category-index">01</span><div><h3>Video teachings</h3><p>Watch messages and teaching sessions on YouTube.</p></div><a class="button" href="https://www.youtube.com/@theexodusglobal" rel="noopener noreferrer" target="_blank">Explore YouTube <svg aria-hidden="true" class="arrow-icon" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></a></div>
-<div class="teaching-video-grid"><article class="teaching-video-card"><button aria-label="Play teaching video" class="media-thumb media-open" data-title="The Joy of Christmas" data-video="_q4xVHFCKhA" type="button"><img alt="Exodus Global teaching video thumbnail" loading="lazy" src="https://img.youtube.com/vi/_q4xVHFCKhA/hqdefault.jpg"/><span aria-hidden="true" class="media-play"><svg viewbox="0 0 24 24"><path d="M9 6.8v10.4L17 12z"></path></svg></span></button><div class="teaching-video-info"><p class="teaching-summary">Explore the meaning of Christ’s coming and the joy at the heart of the Christmas message.</p><button class="text-play media-open" data-video="_q4xVHFCKhA" type="button">Watch teaching <span aria-hidden="true">↗</span></button></div></article><article class="teaching-video-card"><button aria-label="Play teaching video" class="media-thumb media-open" data-title="Understanding the Ministry of Angels" data-video="E7F3EKnTW1s" type="button"><img alt="Exodus Global teaching video thumbnail" loading="lazy" src="https://img.youtube.com/vi/E7F3EKnTW1s/hqdefault.jpg"/><span aria-hidden="true" class="media-play"><svg viewbox="0 0 24 24"><path d="M9 6.8v10.4L17 12z"></path></svg></span></button><div class="teaching-video-info"><p class="teaching-summary">A biblical look at the ministry of angels and their place in God’s purposes.</p><button class="text-play media-open" data-video="E7F3EKnTW1s" type="button">Watch teaching <span aria-hidden="true">↗</span></button></div></article><article class="teaching-video-card"><button aria-label="Play teaching video" class="media-thumb media-open" data-title="Spirituals and the Believer" data-video="mQxgZ8ENtRw" type="button"><img alt="Exodus Global teaching video thumbnail" loading="lazy" src="https://img.youtube.com/vi/mQxgZ8ENtRw/hqdefault.jpg"/><span aria-hidden="true" class="media-play"><svg viewbox="0 0 24 24"><path d="M9 6.8v10.4L17 12z"></path></svg></span></button><div class="teaching-video-info"><p class="teaching-summary">A teaching on spiritual realities and the believer’s life in Christ.</p><button class="text-play media-open" data-video="mQxgZ8ENtRw" type="button">Watch teaching <span aria-hidden="true">↗</span></button></div></article></div></div>
+<div class="teaching-video-grid"><article class="teaching-video-card"><button aria-label="Play teaching video" class="media-thumb media-open" data-title="The Joy of Christmas" data-video="_q4xVHFCKhA" type="button"><img alt="Exodus Global teaching video thumbnail" loading="lazy" src="https://img.youtube.com/vi/_q4xVHFCKhA/hqdefault.jpg"/><span aria-hidden="true" class="media-play"><svg viewbox="0 0 24 24"><path d="M9 6.8v10.4L17 12z"></path></svg></span></button><div class="teaching-video-info"><p class="teaching-summary">Explore the meaning of Christ’s coming and the joy at the heart of the Christmas message.</p><button class="text-play media-open" data-video="_q4xVHFCKhA" type="button">Watch teaching <svg aria-hidden="true" class="ui-icon arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></article><article class="teaching-video-card"><button aria-label="Play teaching video" class="media-thumb media-open" data-title="Understanding the Ministry of Angels" data-video="E7F3EKnTW1s" type="button"><img alt="Exodus Global teaching video thumbnail" loading="lazy" src="https://img.youtube.com/vi/E7F3EKnTW1s/hqdefault.jpg"/><span aria-hidden="true" class="media-play"><svg viewbox="0 0 24 24"><path d="M9 6.8v10.4L17 12z"></path></svg></span></button><div class="teaching-video-info"><p class="teaching-summary">A biblical look at the ministry of angels and their place in God’s purposes.</p><button class="text-play media-open" data-video="E7F3EKnTW1s" type="button">Watch teaching <svg aria-hidden="true" class="ui-icon arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></article><article class="teaching-video-card"><button aria-label="Play teaching video" class="media-thumb media-open" data-title="Spirituals and the Believer" data-video="mQxgZ8ENtRw" type="button"><img alt="Exodus Global teaching video thumbnail" loading="lazy" src="https://img.youtube.com/vi/mQxgZ8ENtRw/hqdefault.jpg"/><span aria-hidden="true" class="media-play"><svg viewbox="0 0 24 24"><path d="M9 6.8v10.4L17 12z"></path></svg></span></button><div class="teaching-video-info"><p class="teaching-summary">A teaching on spiritual realities and the believer’s life in Christ.</p><button class="text-play media-open" data-video="mQxgZ8ENtRw" type="button">Watch teaching <svg aria-hidden="true" class="ui-icon arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></article></div></div>
 <div class="teaching-category audio-category"><div class="teaching-category-title"><span class="category-index">02</span><div><h3>Audio teachings</h3><p>Listen and continue learning wherever you are.</p></div></div>
 <div class="audio-platform-grid">
 <a class="audio-platform" href="https://open.spotify.com/show/58zFrHKccmbSAr1XU9gnku?si=l-PFecu9TB2kR31GyjPF8Q&amp;utm_source=copy-link" rel="noopener noreferrer" target="_blank"><span class="platform-mark spotify-mark"><svg aria-label="Spotify" class="brand-icon spotify-icon" role="img" viewbox="0 0 24 24">
 <circle cx="12" cy="12" fill="currentColor" r="10.5" stroke="none"></circle>
 <path d="M6.2 9.2c4.1-1.25 8.7-.8 12.1 1.2M7 12.2c3.4-1 7.1-.6 10 1.1M7.8 15.1c2.7-.75 5.6-.4 7.9.9" fill="none" stroke="#000" stroke-linecap="round" stroke-width="1.55"></path>
-</svg></span><span><strong>Spotify</strong><small>Listen to Exodus Global on Spotify</small></span><b aria-hidden="true">↗</b></a>
+</svg></span><span><strong>Spotify</strong><small>Listen to Exodus Global on Spotify</small></span><svg aria-hidden="true" class="ui-icon arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <a class="audio-platform" href="https://podcasts.apple.com/ng/podcast/exodus-global/id1671026764" rel="noopener noreferrer" target="_blank"><span class="platform-mark apple-mark"><svg aria-label="Apple Podcasts" class="brand-icon apple-podcasts-icon" role="img" viewbox="0 0 24 24">
 <path d="M12 2.6a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2Z" fill="currentColor" stroke="none"></path>
 <path d="M9.1 10.2a2.9 2.9 0 0 1 5.8 0l1.25 8.1a1.75 1.75 0 0 1-1.73 2.02h-4.84a1.75 1.75 0 0 1-1.73-2.02l1.25-8.1Z" fill="currentColor" stroke="none"></path>
 <path d="M5.1 8.2a9 9 0 0 0-1.2 4.5c0 2.05.68 3.94 1.83 5.45M18.9 8.2a9 9 0 0 1 1.2 4.5c0 2.05-.68 3.94-1.83 5.45M7.8 10.2a5.7 5.7 0 0 0-.55 2.5c0 1.25.4 2.4 1.08 3.35M16.2 10.2a5.7 5.7 0 0 1 .55 2.5c0 1.25-.4 2.4-1.08 3.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.35"></path>
-</svg></span><span><strong>Apple Podcasts</strong><small>Explore the Exodus Global podcast</small></span><b aria-hidden="true">↗</b></a>
-<a class="audio-platform" href="https://t.me/EXODUS_Global" rel="noopener noreferrer" target="_blank"><span class="platform-mark telegram-mark">➤</span><span><strong>Telegram</strong><small>Access audio teachings and ministry updates</small></span><b aria-hidden="true">↗</b></a>
+</svg></span><span><strong>Apple Podcasts</strong><small>Explore the Exodus Global podcast</small></span><svg aria-hidden="true" class="ui-icon arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="audio-platform" href="https://t.me/EXODUS_Global" rel="noopener noreferrer" target="_blank"><span class="platform-mark telegram-mark"><svg aria-hidden="true" class="brand-icon telegram-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m21 3-6.7 18-3.8-7.5L3 9.7 21 3Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m10.5 13.5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><strong>Telegram</strong><small>Access audio teachings and ministry updates</small></span><svg aria-hidden="true" class="ui-icon arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div></div>
 <div class="teaching-category written-category"><div class="teaching-category-title"><span class="category-index">03</span><div><h3>Written resources</h3><p>Study notes, articles and discipleship materials.</p></div><span class="coming-soon">Coming soon</span></div><p class="muted-note written-coming">Written teaching resources are being prepared. Check back soon for materials to support your study and spiritual growth.</p></div>
 </div></div></div>
@@ -1359,11 +1420,11 @@ button,.button{touch-action:manipulation}
 (() => {
  const pages=['Home','About','Teachings','Events','Community','Partnership','Contact'];
  const pillars=[
- ['Teaching','Sound, Scripture-based instruction for spiritual formation.','Communicating the truth of God’s Word with clarity, depth and biblical accuracy.'],
- ['Discipleship','Intentional development of believers in faith and Christlike living.','Helping believers grow in their knowledge of God and mature in their expression of the Christian life.'],
- ['Evangelism','Proclaiming the gospel to everyone and everywhere.','Making the message of the gospel known and reaching people with the truth of Jesus Christ.'],
- ['Partnership','Collaborating with churches, ministries and ministry gifts.','Building meaningful relationships with those who share a commitment to advancing the gospel.'],
- ['Edification','Building the body of Christ towards maturity in Him.','Equipping and strengthening believers to become established and mature in Christ.']
+ ['Teaching','Sound, Scripture-based instruction for spiritual formation.','We teach God’s Word to help people know Him more deeply and live by its truth.'],
+ ['Discipleship','Intentional development of believers in faith and Christlike living.','We walk alongside believers as they grow in faith, character and a closer relationship with God.'],
+ ['Evangelism','Proclaiming the gospel to everyone and everywhere.','We share the gospel and invite people to salvation and the knowledge of God’s truth.'],
+ ['Partnership','Collaborating with churches, ministries and ministry gifts.','We unite with others in prayer, service and giving to advance the ministry’s teaching and discipleship mandate.'],
+ ['Edification','Building the body of Christ towards maturity in Him.','We strengthen believers through sound teaching and fellowship, helping them mature and build up the body of Christ.']
  ];
  const nav=document.getElementById('mainNav');
  const footer=document.getElementById('footerNav');
@@ -1410,8 +1471,7 @@ button,.button{touch-action:manipulation}
      const active=el.dataset.page===name;
      if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
    });
-   document.getElementById('siteHeader').classList.remove('open');
-   document.getElementById('menuToggle').setAttribute('aria-expanded','false');
+   if(typeof setMobileMenu==='function')setMobileMenu(false);else{document.getElementById('siteHeader').classList.remove('open');document.getElementById('menuToggle').setAttribute('aria-expanded','false');}
    if(updateHash)history.replaceState(null,'','#'+name.toLowerCase().replaceAll(' ','-'));
    window.scrollTo({top:0,behavior:'smooth'});
  }
@@ -1429,7 +1489,24 @@ button,.button{touch-action:manipulation}
  initReveal(document.getElementById('Home'));
 
  const menu=document.getElementById('menuToggle');
- if(menu){menu.addEventListener('click',()=>{const header=document.getElementById('siteHeader');const open=header.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));const mark=menu.querySelector('span');if(mark)mark.textContent=open?'−':'+';});}
+ const siteHeader=document.getElementById('siteHeader');
+ const mainNav=document.getElementById('mainNav');
+ function setMobileMenu(open){
+   if(!menu||!siteHeader)return;
+   siteHeader.classList.toggle('open',!!open);
+   menu.setAttribute('aria-expanded',String(!!open));
+   menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+   const mark=menu.querySelector('span');
+   if(mark)mark.textContent=open?'−':'+';
+   if(mainNav)mainNav.setAttribute('aria-hidden',String(!open&&window.matchMedia('(max-width: 760px)').matches));
+ }
+ if(menu){
+   menu.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setMobileMenu(!siteHeader.classList.contains('open'));});
+   if(mainNav)mainNav.addEventListener('click',e=>{if(e.target.closest('a'))setMobileMenu(false);});
+   document.addEventListener('click',e=>{if(window.matchMedia('(max-width: 760px)').matches&&siteHeader.classList.contains('open')&&!siteHeader.contains(e.target))setMobileMenu(false);});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&siteHeader.classList.contains('open')){setMobileMenu(false);menu.focus();}});
+   window.addEventListener('resize',()=>{if(!window.matchMedia('(max-width: 760px)').matches)setMobileMenu(false);});
+ }
  document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('visitorName').value.trim();const email=document.getElementById('visitorEmail').value.trim();const message=document.getElementById('visitorMessage').value.trim();const subject=encodeURIComponent('Website enquiry from '+name);const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);document.getElementById('formMessage').textContent='Opening your email application…';window.location.href='mailto:theexodusglobal@gmail.com?subject='+subject+'&body='+body;});
  const initial=location.hash.slice(1).replace(/-/g,' ').toLowerCase();
  const found=pages.find(p=>p.toLowerCase()===initial);
