@@ -1877,6 +1877,181 @@ button.button[aria-disabled="true"] {
 }
 
 </style>
+<style id="exodus-final-responsive-cta-refinement">
+
+/* EXODUS GLOBAL — final responsive CTA layout and volunteer section */
+a.button, button.button, input[type="button"], input[type="submit"], input[type="reset"],
+.main-nav .nav-join, #Home .home-ministry-actions > a.text-link {
+  box-sizing:border-box !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:14px !important;
+  width:auto !important;
+  min-width:196px !important;
+  max-width:100% !important;
+  min-height:52px !important;
+  height:auto !important;
+  padding:14px 18px !important;
+  flex:0 1 auto !important;
+  font-family:inherit !important;
+  font-size:11px !important;
+  font-weight:600 !important;
+  line-height:1.25 !important;
+  letter-spacing:.035em !important;
+  text-align:left !important;
+  white-space:normal !important;
+  overflow-wrap:normal !important;
+}
+a.button .arrow-icon, button.button .arrow-icon,
+#Home .home-ministry-actions > a.text-link .arrow-icon {
+  width:16px !important;height:16px !important;flex:0 0 16px !important;
+}
+/* CTA groups remain aligned without forcing every standalone action to stretch. */
+.button-row, .home-ministry-actions {
+  display:flex;align-items:center;flex-wrap:wrap;gap:12px 14px;
+}
+.button-row > a.button, .button-row > button.button {
+  min-width:196px !important;
+}
+/* Volunteer section: intentional two-column feature panel on desktop. */
+#Partnership .partnership-serve-section {
+  padding:clamp(34px,5vw,68px) 0 !important;
+  background:var(--yellow,#FAD209) !important;
+  color:#090909 !important;
+}
+#Partnership .partnership-serve-inner {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto !important;
+  align-items:center !important;
+  gap:clamp(24px,5vw,72px) !important;
+  padding:clamp(24px,3.5vw,42px) !important;
+  border:1px solid rgba(9,9,9,.18) !important;
+  background:rgba(255,255,255,.13) !important;
+}
+#Partnership .partnership-serve-inner > div:first-child {
+  min-width:0;max-width:760px;
+}
+#Partnership .partnership-serve-inner .eyebrow {
+  color:#111 !important;
+  margin-bottom:14px;
+}
+#Partnership .partnership-serve-inner .big-heading {
+  max-width:680px;
+  margin:0 0 14px !important;
+  color:#090909 !important;
+}
+#Partnership .partnership-serve-inner .muted-note {
+  max-width:620px;
+  margin:0 !important;
+  color:rgba(9,9,9,.76) !important;
+  line-height:1.75;
+}
+#Partnership .partnership-serve-inner > a.button {
+  justify-self:end;
+  min-width:210px !important;
+  background:#090909 !important;
+  border-color:#090909 !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+#Partnership .partnership-serve-inner > a.button .arrow-icon {
+  stroke:#fff !important;
+}
+#Partnership .partnership-serve-inner > a.button:hover,
+#Partnership .partnership-serve-inner > a.button:focus-visible {
+  background:#fff !important;border-color:#fff !important;
+  color:#090909 !important;-webkit-text-fill-color:#090909 !important;
+}
+#Partnership .partnership-serve-inner > a.button:hover .arrow-icon,
+#Partnership .partnership-serve-inner > a.button:focus-visible .arrow-icon {
+  stroke:#090909 !important;transform:translate(2px,-2px);
+}
+@media (max-width:900px) {
+  a.button,button.button,input[type="button"],input[type="submit"],input[type="reset"],
+  .main-nav .nav-join,#Home .home-ministry-actions > a.text-link {
+    min-width:180px !important;min-height:50px !important;
+    padding:13px 16px !important;font-size:10px !important;
+  }
+  #Partnership .partnership-serve-inner {
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:22px !important;
+  }
+  #Partnership .partnership-serve-inner > a.button {justify-self:start;}
+}
+@media (max-width:600px) {
+  a.button,button.button,input[type="button"],input[type="submit"],input[type="reset"],
+  .main-nav .nav-join,#Home .home-ministry-actions > a.text-link {
+    width:100% !important;min-width:0 !important;max-width:100% !important;
+    min-height:50px !important;padding:13px 16px !important;
+  }
+  .button-row,.home-ministry-actions {
+    width:100%;align-items:stretch;flex-direction:column;gap:10px;
+  }
+  #Partnership .partnership-serve-section {padding:28px 0 !important;}
+  #Partnership .partnership-serve-inner {
+    padding:24px 20px !important;gap:20px !important;
+  }
+  #Partnership .partnership-serve-inner > a.button {
+    width:100% !important;min-width:0 !important;justify-self:stretch;
+  }
+}
+
+</style>
+
+<style id="exodus-official-spotify-logo">
+/* Spotify official primary green icon from Spotify's own media kit */
+#Teachings .platform-mark.spotify-mark {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+  box-sizing: border-box !important;
+}
+#Teachings .platform-mark.spotify-mark .spotify-logo-image {
+  display: block !important;
+  width: 48px !important;
+  height: 48px !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+</style>
+
+
+<style id="exodus-transparent-spotify-mark">
+#Teachings .platform-mark.spotify-mark {
+  background: transparent !important;
+  color: #1ed760 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+}
+#Teachings .platform-mark.spotify-mark .brand-icon {
+  display: block !important;
+  width: 34px !important;
+  height: 34px !important;
+  color: #1ed760 !important;
+  background: transparent !important;
+}
+</style>
+
 </head>
 <body><div aria-hidden="true" id="scrollProgress"></div>
 <header class="site-header" id="siteHeader">
@@ -1975,7 +2150,7 @@ button.button[aria-disabled="true"] {
 <div class="teaching-video-grid"><article class="teaching-video-card"><button aria-label="Play teaching video" class="media-thumb media-open" data-title="The Joy of Christmas" data-video="_q4xVHFCKhA" type="button"><img alt="Exodus Global teaching video thumbnail" loading="lazy" src="https://img.youtube.com/vi/_q4xVHFCKhA/hqdefault.jpg"/><span aria-hidden="true" class="media-play"><svg viewbox="0 0 24 24"><path d="M9 6.8v10.4L17 12z"></path></svg></span></button><div class="teaching-video-info"><p class="teaching-summary">Explore the meaning of Christ’s coming and the joy at the heart of the Christmas message.</p><button class="text-play media-open" data-video="_q4xVHFCKhA" type="button">Watch teaching <svg aria-hidden="true" class="ui-icon arrow-icon" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></button></div></article><article class="teaching-video-card"><button aria-label="Play teaching video" class="media-thumb media-open" data-title="Understanding the Ministry of Angels" data-video="E7F3EKnTW1s" type="button"><img alt="Exodus Global teaching video thumbnail" loading="lazy" src="https://img.youtube.com/vi/E7F3EKnTW1s/hqdefault.jpg"/><span aria-hidden="true" class="media-play"><svg viewbox="0 0 24 24"><path d="M9 6.8v10.4L17 12z"></path></svg></span></button><div class="teaching-video-info"><p class="teaching-summary">A biblical look at the ministry of angels and their place in God’s purposes.</p><button class="text-play media-open" data-video="E7F3EKnTW1s" type="button">Watch teaching <svg aria-hidden="true" class="ui-icon arrow-icon" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></button></div></article><article class="teaching-video-card"><button aria-label="Play teaching video" class="media-thumb media-open" data-title="Spirituals and the Believer" data-video="mQxgZ8ENtRw" type="button"><img alt="Exodus Global teaching video thumbnail" loading="lazy" src="https://img.youtube.com/vi/mQxgZ8ENtRw/hqdefault.jpg"/><span aria-hidden="true" class="media-play"><svg viewbox="0 0 24 24"><path d="M9 6.8v10.4L17 12z"></path></svg></span></button><div class="teaching-video-info"><p class="teaching-summary">A teaching on spiritual realities and the believer’s life in Christ.</p><button class="text-play media-open" data-video="mQxgZ8ENtRw" type="button">Watch teaching <svg aria-hidden="true" class="ui-icon arrow-icon" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></button></div></article></div></div>
 <div class="teaching-category audio-category"><div class="teaching-category-title"><span class="category-index">02</span><div><h3>Audio teachings</h3><p>Listen and continue learning wherever you are.</p></div></div>
 <div class="audio-platform-grid">
-<a class="audio-platform" href="https://open.spotify.com/show/58zFrHKccmbSAr1XU9gnku?si=l-PFecu9TB2kR31GyjPF8Q&amp;utm_source=copy-link" rel="noopener noreferrer" target="_blank"><span class="platform-mark spotify-mark"><img alt="Spotify" class="spotify-logo-image" src="assets/spotify-logo.webp"/></span><span><strong>Spotify</strong><small>Listen to Exodus Global on Spotify</small></span><svg aria-hidden="true" class="ui-icon arrow-icon" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></a>
+<a class="audio-platform" href="https://open.spotify.com/show/58zFrHKccmbSAr1XU9gnku?si=l-PFecu9TB2kR31GyjPF8Q&amp;utm_source=copy-link" rel="noopener noreferrer" target="_blank"><span class="platform-mark spotify-mark"><svg aria-label="Spotify" class="brand-icon spotify-icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.8 9.2c4.2-1.25 8.8-.75 12.2 1.25M6.7 12.3c3.55-1 7.5-.55 10.45 1.15M7.55 15.2c2.9-.75 6.05-.4 8.55.95" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg></span><span><strong>Spotify</strong><small>Listen to Exodus Global on Spotify</small></span><svg aria-hidden="true" class="ui-icon arrow-icon" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></a>
 <a class="audio-platform" href="https://podcasts.apple.com/ng/podcast/exodus-global/id1671026764" rel="noopener noreferrer" target="_blank"><span class="platform-mark apple-mark"><svg aria-label="Apple Podcasts" class="brand-icon apple-podcasts-icon" role="img" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5.34 0A5.328 5.328 0 0 0 0 5.34v13.32A5.328 5.328 0 0 0 5.34 24h13.32A5.328 5.328 0 0 0 24 18.66V5.34A5.328 5.328 0 0 0 18.66 0zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864a8.506 8.506 0 0 1-3.24 5.296c-.608.46-2.096 1.261-2.336 1.261-.088 0-.096-.091-.056-.46.072-.592.144-.715.48-.856.536-.224 1.448-.874 2.008-1.435a7.644 7.644 0 0 0 2.008-3.536c.208-.824.184-2.656-.048-3.504-.728-2.696-2.928-4.792-5.624-5.352-.784-.16-2.208-.16-3 0-2.728.56-4.984 2.76-5.672 5.528-.184.752-.184 2.584 0 3.336.456 1.832 1.64 3.512 3.192 4.512.304.2.672.408.824.472.336.144.408.264.472.856.04.36.03.464-.056.464-.056 0-.464-.176-.896-.384l-.04-.03c-2.472-1.216-4.056-3.274-4.632-6.012-.144-.706-.168-2.392-.03-3.04.36-1.74 1.048-3.1 2.192-4.304 1.648-1.737 3.768-2.656 6.128-2.656zm.134 2.81c.409.004.803.04 1.106.106 2.784.62 4.76 3.408 4.376 6.174-.152 1.114-.536 2.03-1.216 2.88-.336.43-1.152 1.15-1.296 1.15-.023 0-.048-.272-.048-.603v-.605l.416-.496c1.568-1.878 1.456-4.502-.256-6.224-.664-.67-1.432-1.064-2.424-1.246-.64-.118-2.208-.16-3 0-1.02.167-1.81.562-2.512 1.256-1.72 1.704-1.832 4.342-.264 6.222l.413.496v.608c0 .336-.027.608-.06.608-.03 0-.264-.16-.512-.36l-.034-.011c-.832-.664-1.568-1.842-1.872-2.997-.184-.698-.184-2.024.008-2.72.504-1.878 1.888-3.335 3.808-4.019.41-.145 1.133-.22 1.814-.211zm-.13 2.99c.31 0 .62.06.844.178.488.253.888.745 1.04 1.259.464 1.578-1.208 2.96-2.72 2.254h-.015c-.712-.331-1.096-.956-1.104-1.77 0-.733.408-1.371 1.112-1.745.224-.117.534-.176.844-.176zm-.011 4.728c.988-.004 1.706.349 1.97.97.198.464.124 1.932-.218 4.302-.232 1.656-.36 2.074-.68 2.356-.44.39-1.064.498-1.656.288h-.003c-.716-.257-.87-.605-1.164-2.644-.341-2.37-.416-3.838-.218-4.302.262-.616.974-.966 1.97-.97z" fill="currentColor"></path></svg></span><span><strong>Apple Podcasts</strong><small>Explore the Exodus Global podcast</small></span><svg aria-hidden="true" class="ui-icon arrow-icon" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></a>
 <a class="audio-platform" href="https://t.me/EXODUS_Global" rel="noopener noreferrer" target="_blank"><span class="platform-mark telegram-mark"><svg aria-hidden="true" class="brand-icon telegram-icon" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m21 3-6.7 18-3.8-7.5L3 9.7 21 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path><path d="m10.5 13.5 5-5" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span><strong>Telegram</strong><small>Access audio teachings and ministry updates</small></span><svg aria-hidden="true" class="ui-icon arrow-icon" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></a>
 </div></div>
