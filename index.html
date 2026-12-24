@@ -2052,6 +2052,236 @@ a.button .arrow-icon, button.button .arrow-icon,
 }
 </style>
 
+
+<style id="exodus-inner-page-hero-refinement">
+/*
+  Exodus Global — inner-page hero refinement
+  Keeps the homepage hero independent while creating a tighter,
+  editorial introduction and a more connected transition into page content.
+*/
+.page:not(#Home) .page-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin: 0;
+  padding: clamp(64px, 6.2vw, 88px) 0 clamp(38px, 4vw, 52px) !important;
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(250, 210, 9, 0.075), transparent 34%),
+    #080808 !important;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.page:not(#Home) .page-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: max(24px, calc((100vw - var(--max, 1240px)) / 2));
+  bottom: -1px;
+  width: clamp(42px, 5vw, 68px);
+  height: 2px;
+  background: #FAD209;
+}
+.page:not(#Home) .page-hero .container {
+  width: min(calc(100% - 48px), var(--max, 1240px));
+  max-width: var(--max, 1240px);
+  margin-inline: auto;
+}
+.page:not(#Home) .page-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  color: #FAD209;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .19em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.page:not(#Home) .page-hero .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: .9;
+}
+.page:not(#Home) .page-hero h1 {
+  max-width: 14ch;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(42px, 5.25vw, 68px);
+  font-weight: 500 !important;
+  line-height: 1.035;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.page:not(#Home) .page-hero p {
+  max-width: 60ch;
+  margin: 18px 0 0;
+  color: rgba(255,255,255,.68);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+.page:not(#Home) > .page-hero + .section,
+.page:not(#Home) > .page-hero + .section-tight,
+.page:not(#Home) > .page-hero + .about-intro-section,
+.page:not(#Home) > .page-hero + .partnership-giving-section {
+  padding-top: clamp(38px, 4vw, 54px) !important;
+}
+@media (min-width: 1200px) {
+  .page:not(#Home) .page-hero .container {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 760px) {
+  .page:not(#Home) .page-hero {
+    padding: 48px 0 32px !important;
+    background:
+      radial-gradient(ellipse at 90% 0%, rgba(250, 210, 9, 0.065), transparent 42%),
+      #080808 !important;
+  }
+  .page:not(#Home) .page-hero::after {
+    left: 20px;
+    width: 42px;
+  }
+  .page:not(#Home) .page-hero .container {
+    width: calc(100% - 40px);
+  }
+  .page:not(#Home) .page-hero .eyebrow {
+    margin-bottom: 14px;
+    font-size: 9px;
+    letter-spacing: .16em;
+  }
+  .page:not(#Home) .page-hero h1 {
+    max-width: 13ch;
+    font-size: clamp(36px, 9vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -.043em;
+  }
+  .page:not(#Home) .page-hero p {
+    max-width: 52ch;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .page:not(#Home) > .page-hero + .section,
+  .page:not(#Home) > .page-hero + .section-tight,
+  .page:not(#Home) > .page-hero + .about-intro-section,
+  .page:not(#Home) > .page-hero + .partnership-giving-section {
+    padding-top: 34px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page:not(#Home) .page-hero * {
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+
+<style id="exodus-balanced-editorial-hero">
+/* Balanced text-led hero: deliberate two-column composition, no added imagery. */
+.page:not(#Home) .page-hero.balanced-editorial-hero {
+  width: 100%;
+  margin: 0;
+  padding: clamp(64px, 7vw, 88px) 0 clamp(58px, 6vw, 76px) !important;
+  background:
+    radial-gradient(ellipse at 86% 18%, rgba(250,210,9,.055), transparent 34%),
+    #080808 !important;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.page:not(#Home) .balanced-editorial-hero > .container {
+  width: min(calc(100% - 48px), var(--max, 1240px));
+  max-width: var(--max, 1240px);
+  margin-inline: auto;
+}
+.page:not(#Home) .balanced-editorial-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(24px, 3vw, 38px);
+  color: #FAD209;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.page:not(#Home) .balanced-editorial-hero .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+.page:not(#Home) .balanced-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr);
+  align-items: center;
+  column-gap: clamp(44px, 7vw, 104px);
+}
+.page:not(#Home) .balanced-hero-heading h1 {
+  max-width: 13ch;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(44px, 5.2vw, 70px);
+  font-weight: 500 !important;
+  line-height: 1.035;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.page:not(#Home) .balanced-hero-support {
+  position: relative;
+  max-width: 430px;
+  padding: 8px 0 8px clamp(24px, 3vw, 40px);
+  border-left: 1px solid rgba(250,210,9,.55);
+}
+.page:not(#Home) .balanced-hero-support p {
+  max-width: 38ch;
+  margin: 0;
+  color: rgba(255,255,255,.72);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+.page:not(#Home) .balanced-editorial-hero + .section,
+.page:not(#Home) .balanced-editorial-hero + .about-intro-section,
+.page:not(#Home) .balanced-editorial-hero + .partnership-giving-section {
+  padding-top: clamp(42px, 4.4vw, 58px) !important;
+}
+@media (max-width: 760px) {
+  .page:not(#Home) .page-hero.balanced-editorial-hero {
+    padding: 48px 0 42px !important;
+  }
+  .page:not(#Home) .balanced-editorial-hero > .container {
+    width: calc(100% - 40px);
+  }
+  .page:not(#Home) .balanced-editorial-hero .eyebrow {
+    margin-bottom: 22px;
+    font-size: 9px;
+  }
+  .page:not(#Home) .balanced-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 22px;
+  }
+  .page:not(#Home) .balanced-hero-heading h1 {
+    max-width: 13ch;
+    font-size: clamp(38px, 9vw, 50px);
+    line-height: 1.06;
+    letter-spacing: -.043em;
+  }
+  .page:not(#Home) .balanced-hero-support {
+    max-width: 520px;
+    padding: 2px 0 2px 18px;
+  }
+  .page:not(#Home) .balanced-hero-support p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+}
+</style>
+
 </head>
 <body><div aria-hidden="true" id="scrollProgress"></div>
 <header class="site-header" id="siteHeader">
@@ -2092,18 +2322,12 @@ a.button .arrow-icon, button.button .arrow-icon,
 <span aria-hidden="true" class="media-play"><svg viewbox="0 0 24 24"><path d="M9 6.8v10.4L17 12z"></path></svg></span></button>
 <div class="media-card-copy"><div class="media-card-details"><p>A teaching on spiritual realities and the believer’s life in Christ.</p></div><button class="media-title-link media-open" data-video="mQxgZ8ENtRw" type="button">Watch teaching <svg aria-hidden="true" class="arrow-icon" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></button></div></article></div></div></div><div class="section home-community-section"><div class="container cta-inner"><div><div class="eyebrow">The Exodus family</div><h2>Faith grows in community.</h2><p>Stay connected to the ministry, receive updates and become part of a community committed to growing in God.</p></div><a class="button" href="https://chat.whatsapp.com/CX3ZEXX2Qdf0C0s4QaOFjE" rel="noopener noreferrer" target="_blank">Join our WhatsApp community <svg aria-hidden="true" class="arrow-icon" focusable="false" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></a></div></div></section>
 <section class="page" id="About">
-<div class="page-hero about-hero">
-<div class="container">
-<div class="eyebrow yellow">About Exodus</div>
-<h1>A generation growing in the knowledge of God.</h1>
-<p>Exodus Global Faith Network is a Teaching and Discipleship Ministry inspiring generations to develop a closer walk with God.</p>
-</div>
-</div>
+<div class="page-hero balanced-editorial-hero"><div class="container"><div class="eyebrow yellow">About Exodus</div><div class="balanced-hero-grid"><div class="balanced-hero-heading"><h1>A generation growing in the knowledge of God.</h1></div><div class="balanced-hero-support"><span class="balanced-hero-rule" aria-hidden="true"></span><p>Exodus Global Faith Network is a Teaching and Discipleship Ministry committed to helping people know God and grow in His Word.</p></div></div></div></div>
 <div class="section about-intro-section">
 <div class="container about-intro">
 <div class="eyebrow">Our mandate</div>
 <h2 class="big-heading">Inspiring generations to develop a closer walk with God.</h2>
-<p class="about-mandate-copy">We are committed to teaching and discipleship that help believers grow in their knowledge of God and develop a closer walk with Him.</p>
+<p class="about-mandate-copy">Through the Word and intentional discipleship, we help believers mature in faith and live out its truth.</p>
 <div class="statement">
 <small>OUR SCRIPTURAL FOUNDATION</small>
 <blockquote>“For this is good and acceptable in the sight of God our Savior, who desires all men to be saved and to come to the knowledge of the truth.”</blockquote>
@@ -2114,12 +2338,12 @@ a.button .arrow-icon, button.button .arrow-icon,
 <div class="section about-photo-section">
 <div class="container about-photo-layout">
 <div class="about-photo-frame">
-<img alt="Believers gathered for teaching and fellowship" loading="lazy" src="community-word-gathering.jpg"/>
+<img alt="Believers gathered for teaching and fellowship" loading="lazy" src="about-disciples-camp-akure.webp"/>
 </div>
 <div class="about-photo-copy">
 <div class="eyebrow">Growing together in faith</div>
 <h2 class="big-heading">A community shaped by the Word.</h2>
-<p>We believe spiritual growth is strengthened through sound teaching, intentional discipleship and fellowship with other believers.</p>
+<p>Growth deepens when biblical teaching is lived out in fellowship with others.</p>
 </div>
 </div>
 </div>
@@ -2130,7 +2354,7 @@ a.button .arrow-icon, button.button .arrow-icon,
 <div class="eyebrow">Our five pillars</div>
 <h2 class="big-heading">Equipping believers.<br/>Building the body.</h2>
 </div>
-<p class="intro">Our ministry is expressed through five interconnected pillars, each contributing to spiritual formation and maturity in Christ.</p>
+<p class="intro">Five connected pillars shape how we teach, serve and build up the body of Christ.</p>
 </div>
 <div aria-label="The five pillars of Exodus Global" class="pillar-list" id="pillarList">
 <article class="pillar-row"><button aria-controls="pillar-teaching" aria-expanded="false" class="pillar-toggle" type="button"><strong>Teaching</strong><span aria-hidden="true" class="plus">+</span></button><div class="pillar-detail" id="pillar-teaching"><div><p>We teach God’s Word to help people know Him more deeply and live by its truth.</p></div></div></article>
@@ -2142,8 +2366,8 @@ a.button .arrow-icon, button.button .arrow-icon,
 </div>
 </div>
 </section>
-<section class="page" id="Teachings"><div class="page-hero"><div class="container"><div class="eyebrow yellow">Teachings &amp; resources</div><h1>Grow deeper in the Word.</h1><p>Explore a growing catalogue of teachings and resources to strengthen your walk with God.</p></div></div><div class="section"><div class="container">
-<div class="two-col"><div><div class="eyebrow">Learn at your pace</div><h2 class="big-heading">Truth for everyday living.</h2><p class="muted-note">Explore sound biblical teaching through video messages, audio programmes and written resources. Choose the format that works best for you and keep growing in the knowledge of God.</p></div><img alt="Bible teaching and discipleship gathering" src="truth-everyday-living.webp"/></div>
+<section class="page" id="Teachings"><div class="page-hero balanced-editorial-hero"><div class="container"><div class="eyebrow yellow">Teachings &amp; resources</div><div class="balanced-hero-grid"><div class="balanced-hero-heading"><h1>Grow deeper in the Word.</h1></div><div class="balanced-hero-support"><span class="balanced-hero-rule" aria-hidden="true"></span><p>Find biblical teaching to deepen your understanding and strengthen your faith.</p></div></div></div></div><div class="section"><div class="container">
+<div class="two-col"><div><div class="eyebrow">Learn at your pace</div><h2 class="big-heading">Truth for everyday living.</h2><p class="muted-note">Browse video messages, audio programmes and written resources for study and reflection.</p></div><img alt="Bible teaching and discipleship gathering" src="truth-everyday-living.webp"/></div>
 <div class="teaching-library">
 <div class="teaching-library-head"><div><div class="eyebrow">Watch and listen</div><h2 class="big-heading">Explore the teaching library.</h2></div><p class="muted-note">Video and audio resources from Exodus Global, all in one place.</p></div>
 <div class="teaching-category"><div class="teaching-category-title"><span class="category-index">01</span><div><h3>Video teachings</h3><p>Watch messages and teaching sessions on YouTube.</p></div><a class="button" href="https://www.youtube.com/@theexodusglobal" rel="noopener noreferrer" target="_blank">Explore YouTube <svg aria-hidden="true" class="arrow-icon" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></a></div>
@@ -2157,7 +2381,7 @@ a.button .arrow-icon, button.button .arrow-icon,
 <div class="teaching-category written-category"><div class="teaching-category-title"><span class="category-index">03</span><div><h3>Written resources</h3><p>Study notes, articles and discipleship materials.</p></div><span class="coming-soon">Coming soon</span></div><p class="muted-note written-coming">Written teaching resources are being prepared. Check back soon for materials to support your study and spiritual growth.</p></div>
 </div></div></div>
 </section>
-<section class="page" id="Events"><div class="page-hero"><div class="container"><div class="eyebrow yellow">Gather · learn · grow</div><h1>Gatherings that build faith.</h1><p>Explore Exodus programmes, teaching gatherings and partner-church engagements.</p></div></div><div class="section events-gallery-section"><div class="container"><div class="events-gallery-heading"><div><div class="eyebrow">Our programmes</div><h2 class="big-heading">Programmes that instruct, edify and strengthen faith.</h2></div><p class="muted-note">Through sound teaching, prayer and fellowship, our programmes equip believers, deepen understanding of the Word and encourage a stronger walk with God.</p></div><div class="events-flyer-grid">
+<section class="page" id="Events"><div class="page-hero balanced-editorial-hero"><div class="container"><div class="eyebrow yellow">Gather · learn · grow</div><div class="balanced-hero-grid"><div class="balanced-hero-heading"><h1>Gatherings that build faith.</h1></div><div class="balanced-hero-support"><span class="balanced-hero-rule" aria-hidden="true"></span><p>Discover Exodus programmes, teaching gatherings and partner-church engagements.</p></div></div></div></div><div class="section events-gallery-section"><div class="container"><div class="events-gallery-heading"><div><div class="eyebrow">Our programmes</div><h2 class="big-heading">Programmes that instruct, edify and strengthen faith.</h2></div><p class="muted-note">Our programmes create space for biblical instruction, prayer and meaningful fellowship.</p></div><div class="events-flyer-grid">
 <article class="event-flyer-card"><img alt="Exodus Family Meeting programme flyer" loading="lazy" src="/assets/family-meeting.webp"/><div><span>COMMUNITY GATHERING</span><h3>Exodus Family Meeting</h3><p>A gathering centred on biblical teaching, fellowship and growing together as the Exodus family.</p></div></article>
 <article class="event-flyer-card"><img alt="School of Prayer programme flyer" loading="lazy" src="/assets/school-of-prayer.webp"/><div><span>PRAYER &amp; DISCIPLESHIP</span><h3>School of Prayer</h3><p>An online teaching experience focused on developing a disciplined and Scripture-grounded prayer life.</p></div></article>
 <article class="event-flyer-card"><img alt="21 Days of Doctrine and Power programme flyer" loading="lazy" src="/assets/21-days-doctrine-power.webp"/><div><span>TEACHING SERIES</span><h3>21 Days of Doctrine and Power</h3><p>A dedicated season of sound doctrine, spiritual growth and practical engagement with the Word.</p></div></article>
@@ -2165,15 +2389,9 @@ a.button .arrow-icon, button.button .arrow-icon,
 <p>Details of other upcoming programmes and gatherings will be announced soon through our community channels.</p>
 <a class="button" href="https://chat.whatsapp.com/CX3ZEXX2Qdf0C0s4QaOFjE" rel="noopener noreferrer" target="_blank">Get updates <svg aria-hidden="true" class="arrow-icon" focusable="false" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></a>
 </div></div></div></section>
-<section class="page" id="Community"><div class="page-hero"><div class="container"><div class="eyebrow yellow">The Exodus family</div><h1>Stay connected.<br/>Grow together.</h1><p>Be part of a community committed to the knowledge of God and the growth of believers.</p></div></div><div class="section"><div class="container"><div class="community-panel"><div><div class="eyebrow yellow">Your primary connection</div><h2>There is a place for you in the Exodus family.</h2><p>Join our WhatsApp Community to receive teachings, updates and announcements, and connect with the wider Exodus family.</p></div><a class="button" href="https://chat.whatsapp.com/CX3ZEXX2Qdf0C0s4QaOFjE" rel="noopener noreferrer" target="_blank">Join WhatsApp community <svg aria-hidden="true" class="arrow-icon" focusable="false" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></a></div><div class="connect-image-feature"><figure><img alt="Believers gathered for teaching and fellowship in the Exodus community" loading="lazy" src="community-word-gathering.jpg"/></figure><div class="connect-image-copy"><div class="eyebrow">Growing together</div><h2>A community built around the Word.</h2><p>Connect with people who share a desire to grow in the knowledge of God, strengthen one another and walk together in faith.</p></div></div><div class="community-feature"><div class="community-feature-copy"><div class="eyebrow yellow">Life in the Exodus family</div><h2>Faith is strengthened when we grow together.</h2><p>Experience moments of teaching, fellowship and spiritual growth from the Exodus community.</p></div><div class="community-video-wrap"><video class="community-video" controls="" playsinline="" poster="assets/community-video-poster.jpg" preload="metadata"><source src="assets/exodus-community-video.mp4" type="video/mp4"/>Your browser does not support the video element.</video></div></div><div class="eyebrow" style="margin-top:60px">Find us across platforms</div><div class="social-grid"><a class="social-item" href="https://www.youtube.com/@theexodusglobal" rel="noopener noreferrer" target="_blank"><strong>YouTube</strong><span>Video teachings</span></a><a class="social-item" href="https://www.instagram.com/exodusglobal_?gwpx=MWw3a29mZGQyOTBneQ==" rel="noopener noreferrer" target="_blank"><strong>Instagram</strong><span>Ministry updates</span></a><a class="social-item" href="https://www.facebook.com/share/1HkbU1CuXM/?mibextid=wwXIfr" rel="noopener noreferrer" target="_blank"><strong>Facebook</strong><span>Community updates</span></a><a class="social-item" href="https://open.spotify.com/show/58zFrHKccmbSAr1XU9gnku?si=l-PFecu9TB2kR31GyjPF8Q&amp;utm_source=copy-link" rel="noopener noreferrer" target="_blank"><strong>Spotify</strong><span>Audio teachings</span></a><a class="social-item" href="https://t.me/EXODUS_Global" rel="noopener noreferrer" target="_blank"><strong>Telegram</strong><span>Community and updates</span></a><a class="social-item" href="https://www.tiktok.com/@exodusglobal?_r=1&amp;_t=ZS-98BruQLA8e5" rel="noopener noreferrer" target="_blank"><strong>TikTok</strong><span>Short-form content</span></a><a class="social-item" href="https://podcasts.apple.com/ng/podcast/exodus-global/id1671026764" rel="noopener noreferrer" target="_blank"><strong>Apple Podcasts</strong><span>Podcast episodes</span></a><a class="social-item" href="https://chat.whatsapp.com/CX3ZEXX2Qdf0C0s4QaOFjE" rel="noopener noreferrer" target="_blank"><strong>WhatsApp</strong><span>Join the Exodus family</span></a></div></div></div></section>
+<section class="page" id="Community"><div class="page-hero balanced-editorial-hero"><div class="container"><div class="eyebrow yellow">The Exodus family</div><div class="balanced-hero-grid"><div class="balanced-hero-heading"><h1>Stay connected.<br/>Grow together.</h1></div><div class="balanced-hero-support"><span class="balanced-hero-rule" aria-hidden="true"></span><p>Find your place in a community growing together in faith.</p></div></div></div></div><div class="section"><div class="container"><div class="community-panel"><div><div class="eyebrow yellow">Your primary connection</div><h2>Join the Exodus community.</h2><p>Join the Exodus WhatsApp community for ministry updates and fellowship with others.</p></div><a class="button" href="https://chat.whatsapp.com/CX3ZEXX2Qdf0C0s4QaOFjE" rel="noopener noreferrer" target="_blank">Join WhatsApp community <svg aria-hidden="true" class="arrow-icon" focusable="false" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></a></div><div class="connect-image-feature"><figure><img alt="Believers gathered for teaching and fellowship in the Exodus community" loading="lazy" src="community-word-gathering.jpg"/></figure><div class="connect-image-copy"><div class="eyebrow">Growing together</div><h2>A community built around the Word.</h2><p>A place to learn, share fellowship and grow alongside other believers.</p></div></div><div class="community-feature"><div class="community-feature-copy"><div class="eyebrow yellow">Life in the Exodus family</div><h2>Life in the Exodus family.</h2><p>A glimpse into the teaching and fellowship that shape our ministry.</p></div><div class="community-video-wrap"><video class="community-video" controls="" playsinline="" poster="assets/community-video-poster.jpg" preload="metadata"><source src="assets/exodus-community-video.mp4" type="video/mp4"/>Your browser does not support the video element.</video></div></div><div class="eyebrow" style="margin-top:60px">Find us across platforms</div><div class="social-grid"><a class="social-item" href="https://www.youtube.com/@theexodusglobal" rel="noopener noreferrer" target="_blank"><strong>YouTube</strong><span>Video teachings</span></a><a class="social-item" href="https://www.instagram.com/exodusglobal_?gwpx=MWw3a29mZGQyOTBneQ==" rel="noopener noreferrer" target="_blank"><strong>Instagram</strong><span>Ministry updates</span></a><a class="social-item" href="https://www.facebook.com/share/1HkbU1CuXM/?mibextid=wwXIfr" rel="noopener noreferrer" target="_blank"><strong>Facebook</strong><span>Community updates</span></a><a class="social-item" href="https://open.spotify.com/show/58zFrHKccmbSAr1XU9gnku?si=l-PFecu9TB2kR31GyjPF8Q&amp;utm_source=copy-link" rel="noopener noreferrer" target="_blank"><strong>Spotify</strong><span>Audio teachings</span></a><a class="social-item" href="https://t.me/EXODUS_Global" rel="noopener noreferrer" target="_blank"><strong>Telegram</strong><span>Community and updates</span></a><a class="social-item" href="https://www.tiktok.com/@exodusglobal?_r=1&amp;_t=ZS-98BruQLA8e5" rel="noopener noreferrer" target="_blank"><strong>TikTok</strong><span>Short-form content</span></a><a class="social-item" href="https://podcasts.apple.com/ng/podcast/exodus-global/id1671026764" rel="noopener noreferrer" target="_blank"><strong>Apple Podcasts</strong><span>Podcast episodes</span></a><a class="social-item" href="https://chat.whatsapp.com/CX3ZEXX2Qdf0C0s4QaOFjE" rel="noopener noreferrer" target="_blank"><strong>WhatsApp</strong><span>Join the Exodus family</span></a></div></div></div></section>
 <section class="page" id="Partnership">
-<div class="page-hero">
-<div class="container">
-<div class="eyebrow yellow">Partner with us</div>
-<h1>Be part of what God is building.</h1>
-<p>Partner with Exodus Global through giving, prayer and service as we advance the gospel, strengthen believers and inspire generations to develop a closer walk with God.</p>
-</div>
-</div>
+<div class="page-hero balanced-editorial-hero"><div class="container"><div class="eyebrow yellow">Partner with us</div><div class="balanced-hero-grid"><div class="balanced-hero-heading"><h1>Be part of what God is building.</h1></div><div class="balanced-hero-support"><span class="balanced-hero-rule" aria-hidden="true"></span><p>Join the work of Exodus Global through giving, prayer or service.</p></div></div></div></div>
 <div class="section partnership-giving-section">
 <div class="container">
 <div class="partnership-section-heading">
@@ -2237,7 +2455,7 @@ a.button .arrow-icon, button.button .arrow-icon,
 </div>
 </div>
 </section>
-<section class="page" id="Contact"><div class="page-hero"><div class="container"><div class="eyebrow yellow">Get in touch</div><h1>Let's connect.</h1><p>For ministry enquiries, partnership opportunities and general questions, reach out to Exodus Global Faith Network.</p></div></div><div class="section"><div class="container contact-layout"><div><div class="eyebrow">Contact details</div><h2 class="big-heading">We would love to hear from you.</h2><div class="contact-line"><small>Email</small><a href="mailto:theexodusglobal@gmail.com">theexodusglobal@gmail.com</a></div><div class="contact-line"><small>Community</small><a href="https://chat.whatsapp.com/CX3ZEXX2Qdf0C0s4QaOFjE" rel="noopener noreferrer" target="_blank">Join the WhatsApp Community <svg aria-hidden="true" class="arrow-icon" focusable="false" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></a></div></div><form class="contact-form" id="contactForm"><label for="visitorName">Your name</label><input id="visitorName" name="name" placeholder="Enter your name" required=""/><label for="visitorEmail">Your email address</label><input id="visitorEmail" name="email" placeholder="you@example.com" required="" type="email"/><label for="visitorMessage">Your message</label><textarea id="visitorMessage" name="message" placeholder="How can we help?" required="" rows="5"></textarea><button class="button" type="submit">Send enquiry <svg aria-hidden="true" class="arrow-icon" focusable="false" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></button><p aria-live="polite" class="muted-note" id="formMessage"></p></form></div></div></section>
+<section class="page" id="Contact"><div class="page-hero balanced-editorial-hero"><div class="container"><div class="eyebrow yellow">Get in touch</div><div class="balanced-hero-grid"><div class="balanced-hero-heading"><h1>Let's connect.</h1></div><div class="balanced-hero-support"><span class="balanced-hero-rule" aria-hidden="true"></span><p>For ministry enquiries, partnership opportunities and general questions, reach out to Exodus Global Faith Network.</p></div></div></div></div><div class="section"><div class="container contact-layout"><div><div class="eyebrow">Contact details</div><h2 class="big-heading">We would love to hear from you.</h2><div class="contact-line"><small>Email</small><a href="mailto:theexodusglobal@gmail.com">theexodusglobal@gmail.com</a></div><div class="contact-line"><small>Community</small><a href="https://chat.whatsapp.com/CX3ZEXX2Qdf0C0s4QaOFjE" rel="noopener noreferrer" target="_blank">Join the WhatsApp Community <svg aria-hidden="true" class="arrow-icon" focusable="false" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></a></div></div><form class="contact-form" id="contactForm"><label for="visitorName">Your name</label><input id="visitorName" name="name" placeholder="Enter your name" required=""/><label for="visitorEmail">Your email address</label><input id="visitorEmail" name="email" placeholder="you@example.com" required="" type="email"/><label for="visitorMessage">Your message</label><textarea id="visitorMessage" name="message" placeholder="How can we help?" required="" rows="5"></textarea><button class="button" type="submit">Send enquiry <svg aria-hidden="true" class="arrow-icon" focusable="false" viewbox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"></path></svg></button><p aria-live="polite" class="muted-note" id="formMessage"></p></form></div></div></section>
 </main><div aria-hidden="true" aria-labelledby="videoModalTitle" aria-modal="true" class="video-modal" id="videoModal" role="dialog">
 <div class="video-modal-backdrop" data-modal-close=""></div>
 <div class="video-modal-panel"><div class="video-modal-heading"><div><span>EXODUS GLOBAL TEACHING</span><h2 id="videoModalTitle">Watch teaching</h2></div>
